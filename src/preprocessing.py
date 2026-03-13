@@ -1,6 +1,10 @@
 import pandas as pd
+import os
 from sklearn.model_selection import train_test_split
 from sklearn.preprocessing import LabelEncoder
+
+# Make sure processed folder exists
+os.makedirs("data/processed", exist_ok=True)
 
 df = pd.read_csv("data/raw/Churn_Prediction_DataSet.csv")
 

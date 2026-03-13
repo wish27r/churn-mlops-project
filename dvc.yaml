@@ -5,3 +5,24 @@ stages:
     - data/raw/Churn_Prediction_DataSet.csv
     outs:
     - data/raw/ingested
+  preprocessing:
+    cmd: python src/preprocessing.py
+    deps:
+    - data/raw/ingested
+    - src/preprocessing.py
+    outs:
+    - data/processed
+  training:
+    cmd: python src/train.py
+    deps:
+    - data/processed
+    - src/train.py
+    outs:
+    - models
+  evaluation:
+    cmd: python src/evaluate.py
+    deps:
+    - models
+    - src/evaluate.py
+    outs:
+    - reports

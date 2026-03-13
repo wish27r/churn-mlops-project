@@ -1,0 +1,7 @@
+[core]
+    remote = dagshub_remote
+['remote "myremote"']
+    url = C:\Users\sachi\Desktop\churn-mlops-project\dvc_remote
+['remote "dagshub_remote"']
+    url = s3://churn-mlops-project
+    endpointurl = https://dagshub.com/api/v1/repo-buckets/s3/cit-23-02-0085

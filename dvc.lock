@@ -31,3 +31,39 @@ stages:
       md5: 8f56a1bbd9d440acc8f2ea7854f25c54.dir
       size: 361557
       nfiles: 4
+  training:
+    cmd: python src/train.py
+    deps:
+    - path: data/processed
+      hash: md5
+      md5: 8f56a1bbd9d440acc8f2ea7854f25c54.dir
+      size: 361557
+      nfiles: 4
+    - path: src/train.py
+      hash: md5
+      md5: 16e47f515a0493ca86d35f8f20d64c65
+      size: 2851
+    outs:
+    - path: models
+      hash: md5
+      md5: 36180863819949b0557e004f6d487119.dir
+      size: 18023913
+      nfiles: 9
+  evaluation:
+    cmd: python src/evaluate.py
+    deps:
+    - path: models
+      hash: md5
+      md5: 36180863819949b0557e004f6d487119.dir
+      size: 18023913
+      nfiles: 9
+    - path: src/evaluate.py
+      hash: md5
+      md5: f5ec79929f5b367487b37d1b8ae93389
+      size: 978
+    outs:
+    - path: reports
+      hash: md5
+      md5: a0cda3b87961b4f33accef3c5bb58888.dir
+      size: 1059
+      nfiles: 1
